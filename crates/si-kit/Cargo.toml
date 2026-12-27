@@ -1,0 +1,31 @@
+[package]
+name = "si-kit"
+description = "Typed SI quantities: Bytes, Seconds, Milliseconds, Pages — unit-mixing is a compile error, construction from units-kit constants"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+keywords = ["units", "dimensions", "types", "quantities", "no-std"]
+categories = ["no-std", "rust-patterns"]
+
+[lib]
+name = "si"
+
+[dependencies]
+units-kit = "0.2"
+
+[dev-dependencies]
+# none
+
+[lints]
+workspace = true
+
+[package.metadata.layers]
+tier = "L0" # one estate dep (units-kit): leaf position
+
+[package.metadata.notes]
+hot-path = "zero-cost newtypes: no panics, no unsafe, no_std, checked arithmetic only"
+law = "P12 Dimensional algebra, minimal form: quantities of different dimensions have no cross-type operators — unit mixing is a compile error by construction"
+evidence = "2026-12-27 census: byte+time mixed in the same files of 5 estate repos (ironclaw 20 files, impeccable 5, ferro 2, ai-memory 1, pdfcraft 1) — the P12 gate is met"
